@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>โรงแรมของเรา</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #f4f6f8;
+}
+
+.header {
+    background: #003580;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 15px;
+}
+
+.booking {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.card {
+    display: flex;
+    background: white;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 280px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+    flex: 1;
+}
+
+.price {
+    color: red;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+button.fb {
+    background: #1877f2;
+}
+
+@media(max-width:600px){
+    .card { flex-direction: column; }
+    .card img { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🏨 🌿 ที่พักธรรมชาติ ล่องแก่งจวนจ้าวถิ่น 🌿
+</div>
+
+<div class="container">
+
+<div class="booking">
+<h3>📅 แจ้งวันเข้าพัก</h3>
+
+<label>เช็คอิน</label>
+<input type="date" id="checkin">
+
+<label>เช็คเอาท์</label>
+<input type="date" id="checkout">
+
+<label>จำนวนคน</label>
+<input type="number" id="people" value="2" min="1">
+
+<label>เลือกห้อง</label>
+<select id="room"></select>
+
+<button onclick="sendLine()">📲 ส่งไป LINE</button>
+<button class="fb" onclick="sendFacebook()">📘 ส่งไป Facebook</button>
+</div>
+
+<div class="card">
+<img src="room-01 ipg.jpg">
+<div class="card-content">
+<h3>ห้อง 1 ห้องกระจก V1</h3>
+<p>ติดริมน้ำ • แอร์ • WiFi • ห้องน้ำส่วนตัว</p>
+<p class="price">2200 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 1 ห้องกระจก V1')">จอง</button>
+</div>
+</div>
+
+<div class="card">
+<img src="room-02 ipg.jpg">
+<div class="card-content">
+<h3>ห้อง 2 ห้องกระจก V2</h3>
+<p>วิวธรรมชาติ • เงียบสงบ</p>
+<p class="price">2200 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 2 ห้องกระจก V2')">จอง</button>
+</div>
+</div>
+
+<div class="card"><img src="room-03 ipg.jpg"><div class="card-content">
+<h3>ห้อง 3 เต็นท์ริมน้ำ</h3><p>ธรรมชาติ</p><p class="price">1900 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 3 เต็นท์ริมน้ำ')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room-04 ipg.jpg"><div class="card-content">
+<h3>ห้อง 4 เต็นท์ไผ่</h3><p>ติดน้ำ</p><p class="price">1500 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 4 เต็นท์ไผ่')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room-05 ipg.jpg"><div class="card-content">
+<h3>ห้อง 5 เต็นท์แม่</h3><p>สงบ</p><p class="price">1500 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 5 เต็นท์แม่')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room-06 ipg.jpg"><div class="card-content">
+<h3>ห้อง 6 เต็นท์บิ๊ก</h3><p>กว้าง</p><p class="price">1400 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 6 เต็นท์บิ๊ก')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room-07 ipg.jpg"><div class="card-content">
+<h3>ห้อง 7 เต็นท์ริมน้ำ</h3><p>วิวดี</p><p class="price">1400 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 7 เต็นท์ริมน้ำ')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room-08 ipg.jpg"><div class="card-content">
+<h3>ห้อง 8 เต็นท์น้ำตลาด</h3><p>ใกล้น้ำ</p><p class="price">1200 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 8 เต็นท์น้ำตลาด')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room-09 ipg.jpg"><div class="card-content">
+<h3>ห้อง 9 เต็นท์เคริม</h3><p>สงบ</p><p class="price">1200 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 9 เต็นท์เคริม')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room-10 ipg.jpg"><div class="card-content">
+<h3>ห้อง 10 ครอบครัว</h3><p>4 คน</p><p class="price">2400 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 10 ครอบครัว')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room11.jpg"><div class="card-content">
+<h3>ห้อง 11 วิวภูเขา</h3><p>วิวสวย</p><p class="price">0000 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 11 วิวภูเขา')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room12.jpg"><div class="card-content">
+<h3>ห้อง 12 ดีลักซ์</h3><p>หรู</p><p class="price">0000 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 12 ดีลักซ์')">จอง</button>
+</div></div>
+
+<div class="card"><img src="room13.jpg"><div class="card-content">
+<h3>ห้อง 13 Royal</h3><p>หรูที่สุด</p><p class="price">0000 บาท/คืน</p>
+<button onclick="selectRoom('ห้อง 13 Royal')">จอง</button>
+</div></div>
+
+<h3>📍 แผนที่</h3>
+<div id="map-container"></div>
+
+</div> <script>
+// 1. ระบบจัดการแผนที่ (อัปเดตเป็นพิกัดแผนที่จริงที่คุณส่งมาเรียบร้อยครับ)
+let mapHTML = `<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d9468.518522549357!2d99.845273!3d7.886982!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x305263aab0a82a37%3A0x1ed7d0377284569f!2z4Lil4LmI4Lit4LiH4LmB4LiB4LmI4LiH4LiI4Lin4LiZ4LiI4LmJ4Liy4Lin4LiW4Li04LmI4LiZ!5e1!3m2!1sth!2smm!4v1780048110440!5m2!1sth!2smm" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+document.getElementById("map-container").innerHTML = mapHTML;
+
+// 2. ข้อมูลห้องพักสำหรับ Dropdown
+let rooms = [
+"ห้อง 1 ห้องกระจก V1",
+"ห้อง 2 ห้องกระจก V2",
+"ห้อง 3 เต็นท์ริมน้ำ",
+"ห้อง 4 เต็นท์ไผ่",
+"ห้อง 5 เต็นท์แม่",
+"ห้อง 6 เต็นท์บิ๊ก",
+"ห้อง 7 เต็นท์ริมน้ำ",
+"ห้อง 8 เต็นท์น้ำตลาด",
+"ห้อง 9 เต็นท์เคริม",
+"ห้อง 10 ครอบครัว",
+"ห้อง 11 วิวภูเขา",
+"ห้อง 12 ดีลักซ์",
+"ห้อง 13 Royal"
+];
+
+let select = document.getElementById("room");
+
+rooms.forEach(r=>{
+    let opt = document.createElement("option");
+    opt.value = r;
+    opt.textContent = r;
+    select.appendChild(opt);
+});
+
+function selectRoom(name){
+    document.getElementById("room").value = name;
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// 3. ฟังก์ชันสร้างข้อความส่งไลน์/เฟสบุ๊ก
+function getBookingMessage(){
+    let checkin = document.getElementById("checkin").value;
+    let checkout = document.getElementById("checkout").value;
+    let people = document.getElementById("people").value;
+    let room = document.getElementById("room").value;
+
+    if(!checkin || !checkout){
+        alert("กรุณาเลือกวันเช็คอินและเช็คเอาท์ก่อนครับ");
+        return null;
+    }
+
+    return `🌿 ที่พักธรรมชาติ ล่องแก่งจวนจ้าวถิ่น 🌿\n\n🏨 ห้อง: ${room}\n📅 เช็คอิน: ${checkin}\n📅 เช็คเอาท์: ${checkout}\n👥 คน: ${people}\n\n📍 สนใจจองห้องนี้ครับ`;
+}
+
+// 4. ปุ่มส่งไป LINE
+function sendLine(){
+    let msg = getBookingMessage();
+    if(!msg) return;
+
+    let lineID = "@007galni";
+    let url = "https://line.me/R/oaMessage/" + lineID + "/?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank");
+}
+
+// 5. ปุ่มส่งไป FACEBOOK
+function sendFacebook(){
+    let msg = getBookingMessage();
+    if(!msg) return;
+
+    let pageName = "61575359181471";
+    let url = "https://m.me/" + pageName + "?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
